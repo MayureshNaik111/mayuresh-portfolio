@@ -5,18 +5,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mayuresh Naik — AI/ML Engineer</title>
+  <meta name="description"
+    content="Mayuresh Naik is a Computer Engineering student specializing in AI/ML, computer vision, and software development, graduating in 2027.">
+  <meta name="theme-color" content="#090d12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171D2B'/%3E%3Ctext x='32' y='32' text-anchor='middle' dominant-baseline='central' font-family='Arial,sans-serif' font-size='38' font-weight='800' fill='%23FFFFFF'%3EMN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: light-dark(#f7f8fa, #0b0d10);
-      --surface: light-dark(#ffffff, #12161b);
-      --surface-2: light-dark(#f0f2f5, #181d23);
-      --text: light-dark(#101317, #f3f5f7);
+      color-scheme: dark;
+      --bg: light-dark(#f5f8fa, #090d12);
+      --surface: light-dark(#ffffff, #101720);
+      --surface-2: light-dark(#f0f4f7, #151f2a);
+      --text: light-dark(#17212b, #e8eef5);
       --muted: light-dark(#626a75, #a5adb8);
-      --line: light-dark(#e2e5e9, #2a3038);
-      --accent: light-dark(#1b4dff, #7ea0ff);
-      --accent-soft: light-dark(#edf1ff, #1a2542);
-      --shadow: light-dark(0 16px 50px rgba(20, 28, 45, .08), 0 18px 60px rgba(0, 0, 0, .28));
+      --line: light-dark(#72777f, #676e78);
+      --accent: light-dark(#2459d4, #69d5e7);
+      --accent-contrast: light-dark(#ffffff, #08141a);
+      --accent-soft: light-dark(#eaf1ff, #132b34);
+      --shadow: light-dark(0 14px 38px rgba(23, 33, 43, .08), 0 16px 42px rgba(0, 0, 0, .24));
     }
 
     :root[data-theme="light"] {
@@ -37,10 +45,10 @@
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     button,
@@ -53,13 +61,33 @@
       text-decoration: none;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      z-index: 9999;
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--accent);
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    html {
+      scroll-padding-top: 82px;
+    }
+
+    section[id] {
+      scroll-margin-top: 82px;
+    }
+
     #app {
       min-height: 100vh;
       background-color: var(--bg);
     }
 
     .container {
-      width: min(1120px, calc(100% - 40px));
+      width: min(1120px, calc(100% - 48px));
       margin: 0 auto;
     }
 
@@ -68,7 +96,8 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(16px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
       border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
     }
 
@@ -83,14 +112,23 @@
     .brand {
       font-weight: 750;
       letter-spacing: -.03em;
+      flex: 0 0 auto;
     }
 
     .nav-links {
       display: flex;
       gap: 22px;
       align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
+    }
+
+    .nav-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 0;
+      transition: color .18s ease;
     }
 
     .nav-links a:hover {
@@ -103,14 +141,58 @@
       color: var(--text);
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
+      flex: 0 0 auto;
       display: grid;
       place-items: center;
     }
 
     .hero {
-      padding: 88px 0 92px;
+      padding: 92px 0 84px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: color-mix(in srgb, var(--accent-soft) 20%, transparent);
+      background: radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(96, 165, 250, 0.15) 0%, transparent 50%);
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    :root[data-theme="light"] .hero::before {
+      background-image: radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.23) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(6, 182, 212, 0.22) 0%, transparent 50%);
+    }
+
+    @keyframes bg-drift {
+
+      0%,
+      100% {
+        background-position: 0% 50%, 70% 80%;
+      }
+
+      50% {
+        background-position: 100% 50%, 30% 80%;
+      }
+    }
+
+    .hero::before {
+      animation: bg-drift 15s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before {
+        animation: none !important;
+      }
     }
 
     .hero-grid {
@@ -137,32 +219,33 @@
       height: 7px;
       border-radius: 50%;
       background: #22c55e;
+      transform: translateY(-1px);
     }
 
     .hero-name {
-      margin: 18px 0 24px;
-      font-size: clamp(52px, 6vw, 72px);
+      margin: 16px 0 12px;
+      font-size: clamp(44px, 7vw, 76px);
       line-height: .99;
       font-weight: 800;
       letter-spacing: -.055em;
       max-width: 790px;
     }
 
-    h1 {
-      font-size: 22px;
-      line-height: 1.45;
-      font-weight: 750;
+    .hero-role {
+      font-size: clamp(19px, 2.4vw, 24px);
+      line-height: 1.35;
+      font-weight: 600;
       letter-spacing: -.025em;
-      margin: 0 0 24px;
+      margin: 0 0 18px;
       max-width: 790px;
       color: var(--accent);
     }
 
-    .hero p {
-      max-width: 690px;
+    .hero p:not(.hero-role) {
+      max-width: 680px;
       color: var(--muted);
-      font-size: 18px;
-      margin: 0 0 32px;
+      font-size: 16px;
+      margin: 0 0 28px;
     }
 
     .cta-row {
@@ -172,8 +255,13 @@
     }
 
     .btn {
-      padding: 12px 17px;
-      border-radius: 12px;
+      min-height: 44px;
+      padding: 10px 17px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
@@ -182,13 +270,24 @@
     }
 
     .btn.primary {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary:hover {
+      background: color-mix(in srgb, var(--accent) 88%, var(--text));
+      border-color: color-mix(in srgb, var(--accent) 88%, var(--text));
     }
 
     .section {
-      padding: 86px 0;
+      padding: 76px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -197,7 +296,7 @@
       justify-content: space-between;
       gap: 24px;
       align-items: end;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .eyebrow {
@@ -205,10 +304,11 @@
       align-items: center;
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: .14em;
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1;
+      letter-spacing: .13em;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
     }
 
     h2 {
@@ -227,7 +327,7 @@
     .about {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      gap: 48px;
     }
 
     .about p {
@@ -244,8 +344,8 @@
     .fact {
       border: 1px solid var(--line);
       background: var(--surface);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 12px;
+      padding: 17px;
     }
 
     .fact strong {
@@ -265,9 +365,9 @@
 
     .item {
       display: grid;
-      grid-template-columns: 170px 1fr;
-      gap: 28px;
-      padding: 25px 0;
+      grid-template-columns: 150px 1fr;
+      gap: 30px;
+      padding: 22px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -283,7 +383,7 @@
 
     .item h3 {
       margin: 0 0 6px;
-      font-size: 19px;
+      font-size: 17px;
       letter-spacing: -.02em;
     }
 
@@ -303,8 +403,8 @@
       border: 1px solid var(--line);
       background: var(--surface-2);
       padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 12px;
+      border-radius: 7px;
+      font-size: 11px;
       color: var(--muted);
     }
 
@@ -317,16 +417,17 @@
     .project {
       border: 1px solid var(--line);
       background: var(--surface);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 14px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       min-height: 320px;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
 
     .project:hover {
-      transform: translateY(-4px);
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
       box-shadow: var(--shadow);
     }
 
@@ -340,7 +441,7 @@
       font-size: 22px;
       line-height: 1.15;
       letter-spacing: -.035em;
-      margin: 28px 0 12px;
+      margin: 22px 0 10px;
     }
 
     .project p {
@@ -356,26 +457,54 @@
 
     .project-links {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 18px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .project-links a {
       color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 11px;
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: 8px;
+      background: var(--accent-soft);
+      transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+
+    .project-links a:hover {
+      background: color-mix(in srgb, var(--accent-soft) 72%, var(--accent));
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .skills {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
     .skill-group {
+      min-width: 0;
       padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 14px;
       background: var(--surface);
     }
 
@@ -384,10 +513,20 @@
       font-size: 15px;
     }
 
-    .skill-group p {
+    .skill-list {
       margin: 0;
+      padding: 0;
+      list-style: none;
       color: var(--muted);
       font-size: 14px;
+    }
+
+    .skill-list li {
+      display: inline;
+    }
+
+    .skill-list li:not(:last-child)::after {
+      content: " · ";
     }
 
     .awards {
@@ -398,7 +537,7 @@
 
     .award {
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 14px;
       background: var(--surface);
       padding: 20px;
     }
@@ -447,8 +586,13 @@
     }
 
     @media (max-width: 850px) {
-      .nav-links a:nth-child(n+4) {
-        display: none;
+      .nav-inner {
+        min-width: 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 12px;
       }
 
       .hero-grid,
@@ -462,32 +606,64 @@
       }
 
       .projects {
-        grid-template-columns: 1fr;
-      }
-
-      .skills,
-      .awards {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 560px) {
       .container {
-        width: min(100% - 24px, 1120px);
+        width: min(100% - 32px, 1120px);
       }
 
       .nav-inner {
         height: 62px;
+        gap: 8px;
       }
 
       .nav-links {
-        gap: 10px;
-        font-size: 12px;
+        min-width: 0;
+        flex: 1;
+        gap: 7px;
+        font-size: 11px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        flex: 0 0 auto;
       }
 
       .theme {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
+        position: sticky;
+        right: 0;
+        margin-left: auto;
+        background: var(--bg);
+      }
+
+      .hero-name {
+        font-size: clamp(40px, 11vw, 56px);
+      }
+
+      .hero-role {
+        font-size: 19px;
+      }
+
+      .section {
+        padding: 62px 0;
+      }
+
+      .projects,
+      .skills,
+      .awards {
+        grid-template-columns: 1fr;
       }
 
       .item {
@@ -495,12 +671,23 @@
         gap: 7px;
       }
 
-      h1 {
-        font-size: 20px;
-      }
-
       footer {
         flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -510,21 +697,26 @@
   <div id="app">
     <header class="nav">
       <div class="container nav-inner">
-        <a class="brand" href="#home">MN</a>
+        <a class="brand" href="#home" aria-label="Mayuresh Naik — home">MN</a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a
             href="#skills">Skills</a><a href="#contact">Contact</a>
-          <button class="theme" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+          <button class="theme" id="themeToggle" aria-label="Switch to light mode">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            </svg>
+          </button>
         </nav>
       </div>
     </header>
     <main>
-      <section class="hero" id="home">
+      <section class="hero" id="home" aria-labelledby="home-heading">
         <div class="container hero-grid">
           <div>
             <span class="kicker"><span class="dot"></span> Open to opportunities</span>
-            <div class="hero-name">Mayuresh Naik</div>
-            <h1>AI/ML Engineer &amp; Computer Engineering Student</h1>
+            <h1 class="hero-name" id="home-heading">Mayuresh Naik</h1>
+            <p class="hero-role">AI/ML Engineer &amp; Computer Engineering Student</p>
             <p>Building practical AI, computer vision, and software projects with Python, PyTorch, modern web
               technologies, and a focus on reliable real-world applications.</p>
             <div class="cta-row">
@@ -535,11 +727,11 @@
         </div>
       </section>
 
-      <section class="section" id="about">
+      <section class="section" id="about" aria-labelledby="about-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">01 — About</div>
+              <h2 class="eyebrow" id="about-heading">01 — About</h2>
             </div>
           </div>
           <div class="about">
@@ -561,11 +753,11 @@
         </div>
       </section>
 
-      <section class="section" id="experience">
+      <section class="section" id="experience" aria-labelledby="experience-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">02 — Experience</div>
+              <h2 class="eyebrow" id="experience-heading">02 — Experience</h2>
             </div>
           </div>
           <div class="timeline">
@@ -609,88 +801,127 @@
         </div>
       </section>
 
-      <section class="section" id="projects">
+      <section class="section" id="projects" aria-labelledby="projects-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">03 — PROJECTS</div>
+              <h2 class="eyebrow" id="projects-heading">03 — PROJECTS</h2>
             </div>
           </div>
           <div class="projects">
             <article class="project"><span class="project-num">01 / RESEARCH</span>
               <h3>ECG Image Classification</h3>
-              <p>Built a lightweight ECG image classification system using the 0.95M-parameter MobileViT-XXS vision
-                transformer, a balanced dataset of 7,940 images from 3 distinct data sources, and Stratified 5-Fold
-                cross-validation. The overall test accuracy was 88.38%, with class-specific accuracies of 95.9% for
-                NORMAL ECGs and 93.6% for VCB.</p>
+              <p>Built an ECG image classifier with a 0.95M-parameter MobileViT-XXS transformer, trained on 7,940
+                balanced images from three data sources and evaluated with stratified 5-fold cross-validation. It
+                achieved 88.38% overall test accuracy, including 95.9% for NORMAL ECGs and 93.6% for VCB.</p>
               <div class="tag-row"><span class="tag">Python</span><span class="tag">PyTorch</span><span
                   class="tag">MobileViT</span><span class="tag">Computer Vision</span></div>
             </article>
             <article class="project"><span class="project-num">02 / COMPUTER VISION</span>
               <h3>Gesture-Controlled Gaming System</h3>
-              <p>Developed a real-time computer vision system that detects 4 hand gestures through a webcam, supports simultaneous gestures, and translates them into keyboard inputs for game control. Implemented image processing, gesture recognition, and event automation pipelines.</p>
+              <p>Built a real-time webcam system that recognizes four hand gestures, including simultaneous gestures,
+                and maps them to keyboard inputs for game control. Implemented the image-processing,
+                gesture-recognition, and event-automation pipeline.</p>
               <div class="tag-row"><span class="tag">Python</span><span class="tag">OpenCV</span><span
                   class="tag">MediaPipe</span><span class="tag">pynput</span></div>
               <div class="project-links"><a href="https://github.com/MayureshNaik111/Traffic-Rider-Gesture-Control"
-                  target="_blank" rel="noreferrer">GitHub ↗</a></div>
+                  target="_blank" rel="noopener noreferrer">GitHub ↗ <span class="visually-hidden">(opens in a new
+                    tab)</span></a></div>
             </article>
             <article class="project"><span class="project-num">03 / GENERATIVE AI</span>
               <h3>Agile User Story Generator</h3>
-              <p>Fine-tuned and deployed Microsoft Phi-2 using QLoRA to generate structured Agile user stories,
-                acceptance criteria, and priority levels from feature descriptions, with JSON validation and a Hugging
-                Face deployment.</p>
+              <p>Fine-tuned Microsoft Phi-2 with QLoRA to generate structured Agile user stories, acceptance criteria,
+                and priority levels from feature descriptions. Added JSON validation and deployed the generator on
+                Hugging Face.</p>
               <div class="tag-row"><span class="tag">Phi-2</span><span class="tag">QLoRA</span><span
                   class="tag">Gradio</span><span class="tag">Hugging Face</span></div>
               <div class="project-links"><a href="https://huggingface.co/spaces/MayureshNaik/agile-user-story-generator"
-                  target="_blank" rel="noreferrer">Live demo ↗</a><a
+                  target="_blank" rel="noopener noreferrer">Live demo ↗ <span class="visually-hidden">(opens in a new
+                    tab)</span></a><a
                   href="https://huggingface.co/spaces/MayureshNaik/agile-user-story-generator/tree/main" target="_blank"
-                  rel="noreferrer">Hugging Face ↗</a></div>
+                  rel="noopener noreferrer">Hugging Face ↗ <span class="visually-hidden">(opens in a new tab)</span></a>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" id="skills">
+      <section class="section" id="skills" aria-labelledby="skills-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">04 — Skills</div>
+              <h2 class="eyebrow" id="skills-heading">04 — Skills</h2>
             </div>
           </div>
           <div class="skills">
             <div class="skill-group">
               <h3>Programming</h3>
-              <p>C · C++ · Python · Java · JavaScript</p>
+              <ul class="skill-list">
+                <li>C</li>
+                <li>C++</li>
+                <li>Python</li>
+                <li>Java</li>
+                <li>JavaScript</li>
+              </ul>
             </div>
             <div class="skill-group">
               <h3>Web Technologies</h3>
-              <p>HTML · CSS · Tailwind CSS · React.js · Next.js · FastAPI</p>
+              <ul class="skill-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Tailwind CSS</li>
+                <li>React.js</li>
+                <li>Next.js</li>
+                <li>FastAPI</li>
+              </ul>
             </div>
             <div class="skill-group">
               <h3>AI / Computer Vision</h3>
-              <p>PyTorch · OpenCV · MediaPipe · Gradio · QLoRA · Hugging Face</p>
+              <ul class="skill-list">
+                <li>PyTorch</li>
+                <li>OpenCV</li>
+                <li>MediaPipe</li>
+                <li>Gradio</li>
+                <li>QLoRA</li>
+                <li>Hugging Face</li>
+              </ul>
             </div>
             <div class="skill-group">
               <h3>Databases &amp; Tools</h3>
-              <p>MySQL · Firebase · Git · GitHub · Docker · VS Code</p>
+              <ul class="skill-list">
+                <li>MySQL</li>
+                <li>Firebase</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Docker</li>
+                <li>VS Code</li>
+              </ul>
             </div>
             <div class="skill-group">
               <h3>Deployment</h3>
-              <p>Vercel (Frontend) · Render (Backend)</p>
+              <ul class="skill-list">
+                <li>Vercel (Frontend)</li>
+                <li>Render (Backend)</li>
+              </ul>
             </div>
             <div class="skill-group">
               <h3>Core Areas</h3>
-              <p>Machine Learning · Computer Vision · Deep Learning · Software Development</p>
+              <ul class="skill-list">
+                <li>Machine Learning</li>
+                <li>Computer Vision</li>
+                <li>Deep Learning</li>
+                <li>Software Development</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="certifications">
+      <section class="section" id="certifications" aria-labelledby="certifications-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">05 — Certifications</div>
+              <h2 class="eyebrow" id="certifications-heading">05 — Certifications</h2>
             </div>
           </div>
           <div class="awards">
@@ -705,11 +936,11 @@
         </div>
       </section>
 
-      <section class="section" id="achievements">
+      <section class="section" id="achievements" aria-labelledby="achievements-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">06 — Achievements &amp; VOLUNTEERING</div>
+              <h2 class="eyebrow" id="achievements-heading">06 — Achievements &amp; VOLUNTEERING</h2>
             </div>
           </div>
           <div class="awards">
@@ -726,11 +957,11 @@
         </div>
       </section>
 
-      <section class="section" id="education">
+      <section class="section" id="education" aria-labelledby="education-heading">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">07 — Education</div>
+              <h2 class="eyebrow" id="education-heading">07 — Education</h2>
             </div>
           </div>
           <div class="timeline">
@@ -761,19 +992,22 @@
         </div>
       </section>
 
-      <section class="section" id="contact">
+      <section class="section" id="contact" aria-labelledby="contact-heading">
         <div class="container contact">
           <div>
-            <div class="eyebrow">08 — Contact</div>
+            <h2 class="eyebrow" id="contact-heading">08 — Contact</h2>
             <h2>Let's build something useful.</h2>
             <p>For internships, entry-level opportunities, collaborations, or project discussions, you can reach me
               through email or the profiles below.</p>
           </div>
           <div class="contact-links">
             <a href="mailto:naikmayuresh111@gmail.com">naikmayuresh111@gmail.com ↗</a>
-            <a href="https://www.linkedin.com/in/mayuresh-naik-dev" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/MayureshNaik111" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://huggingface.co/MayureshNaik" target="_blank" rel="noreferrer">Hugging Face ↗</a>
+            <a href="https://www.linkedin.com/in/mayuresh-naik-dev" target="_blank" rel="noreferrer">LinkedIn ↗ <span
+                class="visually-hidden">(opens in a new tab)</span></a>
+            <a href="https://github.com/MayureshNaik111" target="_blank" rel="noreferrer">GitHub ↗ <span
+                class="visually-hidden">(opens in a new tab)</span></a>
+            <a href="https://huggingface.co/MayureshNaik" target="_blank" rel="noreferrer">Hugging Face ↗ <span
+                class="visually-hidden">(opens in a new tab)</span></a>
           </div>
         </div>
       </section>
@@ -784,8 +1018,14 @@
     const root = document.documentElement;
     const btn = document.getElementById('themeToggle');
     const saved = localStorage.getItem('theme');
-    root.dataset.theme = saved || 'light';
-    function updateIcon() { btn.textContent = root.dataset.theme === 'dark' ? '☀' : '◐'; }
+    root.dataset.theme = saved || 'dark';
+    const sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+    const moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486A9 9 0 1 1 11.51 3.015a7 7 0 0 0 9.475 9.471Z"/></svg>';
+    function updateIcon() {
+      const isDark = root.dataset.theme === 'dark';
+      btn.innerHTML = isDark ? sunIcon : moonIcon;
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
     updateIcon();
     btn.addEventListener('click', () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
