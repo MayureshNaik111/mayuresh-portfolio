@@ -35,7 +35,9 @@
       color-scheme: dark;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -66,15 +68,6 @@
       z-index: 9999;
       outline: 3px solid var(--accent);
       outline-offset: 3px;
-      border-radius: 4px;
-      background: var(--surface);
-      color: var(--accent);
-      padding: 8px 12px;
-      font-size: 14px;
-    }
-
-    html {
-      scroll-padding-top: 82px;
     }
 
     section[id] {
@@ -197,9 +190,54 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1.2fr 0.8fr;
       gap: 56px;
       align-items: center;
+    }
+
+    .hero-avatar {
+      width: clamp(240px, 26vw, 320px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--bg);
+      justify-self: end;
+      display: block;
+    }
+
+    @media (max-width: 850px) {
+      .hero-avatar {
+        justify-self: center;
+      }
+    }
+
+    [data-theme="dark"] .hero-avatar {
+      border: 4px solid rgba(105, 213, 231, 0.75);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      transform: scale(1.12);
+      transform-origin: center 22%;
+      display: block;
+    }
+
+    @media (max-width: 850px) {
+      .hero-img {
+        margin: 0 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-img {
+        transition: none !important;
+      }
     }
 
     .kicker {
@@ -252,6 +290,7 @@
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
+      width: fit-content;
     }
 
     .btn {
@@ -284,6 +323,99 @@
     .btn.primary:hover {
       background: color-mix(in srgb, var(--accent) 88%, var(--text));
       border-color: color-mix(in srgb, var(--accent) 88%, var(--text));
+    }
+
+    /* Lightweight Multi-Agent Build Intro */
+    body.agent-building [data-agent-build] {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 280ms ease-out, transform 280ms ease-out;
+    }
+
+    body.agent-building [data-agent-build].agent-built {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .agent-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+
+    .agent-stage.is-fading {
+      opacity: 0;
+    }
+
+    .agent-box {
+      position: fixed;
+      left: 0;
+      top: 0;
+      border: 1.5px solid var(--cursor-color, var(--accent));
+      background: color-mix(in srgb, var(--cursor-color, var(--accent)) 8%, transparent);
+      border-radius: 8px;
+      opacity: 0;
+      transform-origin: 0 0;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      will-change: transform;
+    }
+
+    .agent-box.active {
+      opacity: 1;
+    }
+
+    .agent-dim {
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font: 600 10.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--cursor-color, var(--accent));
+      color: var(--accent-contrast);
+      opacity: 0;
+      white-space: nowrap;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      will-change: transform;
+    }
+
+    .agent-dim.active {
+      opacity: 1;
+    }
+
+    .agent-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: block;
+      width: 24px;
+      height: 24px;
+      overflow: visible;
+      transform-origin: 5px 4px;
+      will-change: transform;
+    }
+
+    .agent-cursor-tag {
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font: 600 10.5px/1.2 "Poppins", sans-serif;
+      color: #08141a;
+      opacity: 0;
+      white-space: nowrap;
+      transform: translate3d(-50%, 0, 0);
+      transition: opacity 180ms ease;
+      will-change: transform;
+    }
+
+    .agent-cursor-tag.active {
+      opacity: 0.95;
     }
 
     .section {
@@ -571,6 +703,9 @@
     }
 
     .contact-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       border-bottom: 1px solid var(--line);
       padding-bottom: 5px;
     }
@@ -582,7 +717,15 @@
       font-size: 13px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 20px;
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 850px) {
@@ -640,8 +783,8 @@
       }
 
       .theme {
-        width: 34px;
-        height: 34px;
+        width: 44px;
+        height: 44px;
         position: sticky;
         right: 0;
         margin-left: auto;
@@ -673,12 +816,20 @@
 
       footer {
         flex-direction: column;
+        align-items: flex-start;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
+      }
+
+      .agent-stage,
+      body.agent-building [data-agent-build] {
+        display: none !important;
+        opacity: 1 !important;
+        transform: none !important;
       }
 
       *,
@@ -694,8 +845,17 @@
 </head>
 
 <body>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('agent-building');
+    }
+  </script>
   <div id="app">
-    <header class="nav">
+    <header class="nav" data-agent-build="1">
       <div class="container nav-inner">
         <a class="brand" href="#home" aria-label="Mayuresh Naik — home">MN</a>
         <nav class="nav-links" aria-label="Primary">
@@ -714,16 +874,16 @@
       <section class="hero" id="home" aria-labelledby="home-heading">
         <div class="container hero-grid">
           <div>
-            <span class="kicker"><span class="dot"></span> Open to opportunities</span>
-            <h1 class="hero-name" id="home-heading">Mayuresh Naik</h1>
-            <p class="hero-role">AI/ML Engineer &amp; Computer Engineering Student</p>
-            <p>Building practical AI, computer vision, and software projects with Python, PyTorch, modern web
-              technologies, and a focus on reliable real-world applications.</p>
-            <div class="cta-row">
+            <span class="kicker" data-agent-build="2"><span class="dot"></span> Open to opportunities</span>
+            <h1 class="hero-name" id="home-heading" data-agent-build="3">Mayuresh Naik</h1>
+            <p class="hero-role" data-agent-build="4">AI/ML Engineer &amp; Computer Engineering Student</p>
+            <p data-agent-build="5">Building practical AI, computer vision, and software projects with Python, PyTorch, modern web technologies, and a focus on reliable real-world applications.</p>
+            <div class="cta-row" data-agent-build="6">
               <a class="btn primary" href="#projects">View projects</a>
               <a class="btn" href="#contact">Get in touch</a>
             </div>
           </div>
+          <div class="hero-avatar" data-agent-build="7"><img src="Mayuresh_Naik_Pic.jpg" alt="Mayuresh Naik — AI/ML Engineer" fetchpriority="high" class="hero-img"></div>
         </div>
       </section>
 
@@ -1002,23 +1162,35 @@
           </div>
           <div class="contact-links">
             <a href="mailto:naikmayuresh111@gmail.com">naikmayuresh111@gmail.com ↗</a>
-            <a href="https://www.linkedin.com/in/mayuresh-naik-dev" target="_blank" rel="noreferrer">LinkedIn ↗ <span
+            <a href="tel:+917020985148">+91 7020985148 ↗</a>
+            <a href="https://www.linkedin.com/in/mayuresh-naik-dev" target="_blank" rel="noopener noreferrer">LinkedIn ↗ <span
                 class="visually-hidden">(opens in a new tab)</span></a>
-            <a href="https://github.com/MayureshNaik111" target="_blank" rel="noreferrer">GitHub ↗ <span
+            <a href="https://github.com/MayureshNaik111" target="_blank" rel="noopener noreferrer">GitHub ↗ <span
                 class="visually-hidden">(opens in a new tab)</span></a>
-            <a href="https://huggingface.co/MayureshNaik" target="_blank" rel="noreferrer">Hugging Face ↗ <span
+            <a href="https://huggingface.co/MayureshNaik" target="_blank" rel="noopener noreferrer">Hugging Face ↗ <span
                 class="visually-hidden">(opens in a new tab)</span></a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="container"><span>© 2026 Mayuresh Naik</span><span>AI/ML · Software Development</span></footer>
+    <footer class="container">
+      <span>© 2026 Mayuresh Naik</span>
+      <div class="footer-meta">
+        <span>AI/ML · Software Development</span>
+      </div>
+    </footer>
   </div>
   <script>
     const root = document.documentElement;
     const btn = document.getElementById('themeToggle');
-    const saved = localStorage.getItem('theme');
-    root.dataset.theme = saved || 'dark';
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (err) {
+      saved = null;
+    }
+    // Only accept known values so a corrupt/foreign entry cannot break the theme
+    root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
     const sunIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
     const moonIcon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486A9 9 0 1 1 11.51 3.015a7 7 0 0 0 9.475 9.471Z"/></svg>';
     function updateIcon() {
@@ -1029,9 +1201,256 @@
     updateIcon();
     btn.addEventListener('click', () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', root.dataset.theme);
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch (err) {
+        // Storage unavailable (e.g. blocked cookies); theme still applies for this session
+      }
       updateIcon();
     });
+
+    (() => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = Array.from(document.querySelectorAll('[data-agent-build]'))
+        .sort((a, b) => Number(a.dataset.agentBuild) - Number(b.dataset.agentBuild));
+
+      if (reduced || !targets.length) {
+        document.body.classList.remove('agent-building');
+        return;
+      }
+
+      const agents = [
+        { name: 'UI Agent', color: '#69d5e7', startX: 0.14, startY: 0.18 },
+        { name: 'Code Agent', color: '#f59e0b', startX: 0.82, startY: 0.24 },
+        { name: 'Layout Agent', color: '#a78bfa', startX: 0.72, startY: 0.78 }
+      ];
+
+      const slotOffsets = [
+        { dx: 0, dy: 0 },
+        { dx: 150, dy: -58 },
+        { dx: -155, dy: 64 }
+      ];
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      let runToken = 0;
+      let stopCurrent = null;
+
+      const makeCursor = (color) => {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '24');
+        svg.setAttribute('height', '24');
+        svg.classList.add('agent-cursor');
+
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', 'M4 3L20.5 10.6L12.7 13.2L10.1 21L4 3Z');
+        path.setAttribute('fill', color);
+
+        svg.appendChild(path);
+        return svg;
+      };
+
+      const clampX = (val, vw) => (val < 56 ? 56 : val > vw - 76 ? vw - 76 : val);
+      const clampY = (val, vh) => (val < 56 ? 56 : val > vh - 56 ? vh - 56 : val);
+
+      const jumpToHeroTop = () => {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        const prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        root.style.scrollBehavior = prevBehavior;
+      };
+
+      const run = () => {
+        if (stopCurrent) stopCurrent();
+        const token = ++runToken;
+        const alive = () => token === runToken && !done;
+
+        jumpToHeroTop();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        for (let i = 0; i < targets.length; i++) targets[i].classList.remove('agent-built');
+        document.body.classList.add('agent-building');
+
+        const stage = document.createElement('div');
+        stage.className = 'agent-stage';
+        stage.setAttribute('aria-hidden', 'true');
+
+        const box = document.createElement('div');
+        box.className = 'agent-box';
+        stage.appendChild(box);
+
+        const dim = document.createElement('div');
+        dim.className = 'agent-dim';
+        stage.appendChild(dim);
+
+        const cursors = agents.map((ag, idx) => {
+          const sx = vw * ag.startX;
+          const sy = vh * ag.startY;
+
+          const el = makeCursor(ag.color);
+          stage.appendChild(el);
+
+          const tag = document.createElement('div');
+          tag.className = 'agent-cursor-tag active';
+          tag.textContent = ag.name;
+          tag.style.background = ag.color;
+          stage.appendChild(tag);
+
+          return {
+            idx,
+            el,
+            tag,
+            x: sx,
+            y: sy,
+            gx: sx,
+            gy: sy,
+            scale: 1
+          };
+        });
+
+        document.body.appendChild(stage);
+
+        let done = false;
+        let rafId = 0;
+        let stepTimer = 0;
+        const t0 = performance.now();
+
+        const finish = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(stepTimer);
+          cancelAnimationFrame(rafId);
+          window.removeEventListener('pointerdown', finish);
+          window.removeEventListener('wheel', finish);
+          window.removeEventListener('keydown', finish);
+
+          for (let i = 0; i < targets.length; i++) targets[i].classList.add('agent-built');
+          document.body.classList.remove('agent-building');
+          stage.classList.add('is-fading');
+          setTimeout(() => stage.remove(), 220);
+          if (stopCurrent === finish) stopCurrent = null;
+        };
+
+        stopCurrent = finish;
+
+        const frame = (now) => {
+          if (!alive()) return;
+          const t = (now - t0) * 0.001;
+
+          for (let i = 0; i < cursors.length; i++) {
+            const c = cursors[i];
+            const dx = c.gx + Math.cos(t * 2.2 + i * 2.1) * 14;
+            const dy = c.gy + Math.sin(t * 2.7 + i * 1.7) * 10;
+            const tx = clampX(dx, vw);
+            const ty = clampY(dy, vh);
+
+            c.x += (tx - c.x) * 0.13;
+            c.y += (ty - c.y) * 0.13;
+
+            const px = c.x | 0;
+            const py = c.y | 0;
+
+            c.el.style.transform = `translate3d(${px - 5}px,${py - 4}px,0) scale(${c.scale})`;
+            c.tag.style.transform = `translate3d(${px + 6}px, ${py - 28}px, 0) translateX(-50%)`;
+          }
+
+          rafId = requestAnimationFrame(frame);
+        };
+
+        rafId = requestAnimationFrame(frame);
+
+        stepTimer = setTimeout(() => {
+          if (!alive()) return;
+          window.addEventListener('pointerdown', finish, { once: true });
+          window.addEventListener('wheel', finish, { once: true, passive: true });
+          window.addEventListener('keydown', finish, { once: true });
+
+          let step = 0;
+          const nextStep = () => {
+            if (!alive()) return;
+            if (step >= targets.length) {
+              box.classList.remove('active');
+              dim.classList.remove('active');
+              stepTimer = setTimeout(finish, 180);
+              return;
+            }
+
+            const el = targets[step];
+            const activeIdx = step % cursors.length;
+            const ag = agents[activeIdx];
+            const active = cursors[activeIdx];
+            const rect = el.getBoundingClientRect();
+
+            const rx = rect.left;
+            const ry = rect.top;
+            const rw = Math.round(rect.width);
+            const rh = Math.round(rect.height);
+
+            const focusX = rx + (rw * 0.65 > 160 ? 160 : rw * 0.65);
+            const focusY = ry + (rh * 0.5 > 44 ? 44 : rh * 0.5);
+            const anchorX = clampX(focusX, vw);
+            const anchorY = clampY(focusY, vh);
+
+            // Assign a dedicated slot to every cursor on every step so labels never collide
+            for (let j = 0; j < cursors.length; j++) {
+              const slotOrder = (j - activeIdx + cursors.length) % cursors.length;
+              const off = slotOffsets[slotOrder];
+              let ox = anchorX + off.dx;
+              let oy = anchorY + off.dy;
+
+              if (slotOrder !== 0 && ox >= rx - 56 && ox <= rx + rw + 56 && oy >= ry - 52 && oy <= ry + rh + 52) {
+                ox = anchorX + (off.dx >= 0 ? off.dx + 35 : off.dx - 35);
+                oy = anchorY + (off.dy >= 0 ? off.dy + 16 : off.dy - 16);
+              }
+
+              cursors[j].gx = clampX(ox, vw);
+              cursors[j].gy = clampY(oy, vh);
+            }
+
+            const pad = 4;
+            const bx = Math.round(rx - pad);
+            const by = Math.round(ry - pad);
+            const bw = Math.max(1, rw + pad * 2);
+            const bh = Math.max(1, rh + pad * 2);
+
+            box.style.setProperty('--cursor-color', ag.color);
+            box.style.width = `${bw}px`;
+            box.style.height = `${bh}px`;
+            box.style.transform = `translate3d(${bx}px,${by}px,0)`;
+            box.classList.add('active');
+
+            const dLeft = bx < 8 ? 8 : bx;
+            const dTop = by + bh + 6 > vh - 26 ? vh - 26 : by + bh + 6;
+            dim.style.setProperty('--cursor-color', ag.color);
+            dim.textContent = `${rw} × ${rh}`;
+            dim.style.transform = `translate3d(${dLeft}px,${dTop}px,0)`;
+            dim.classList.add('active');
+
+            stepTimer = setTimeout(() => {
+              if (!alive()) return;
+              active.scale = 0.88;
+              el.classList.add('agent-built');
+              stepTimer = setTimeout(() => {
+                if (!alive()) return;
+                active.scale = 1;
+                step++;
+                stepTimer = setTimeout(nextStep, 190);
+              }, 110);
+            }, 220);
+          };
+
+          nextStep();
+        }, 120);
+      };
+
+      run();
+    })();
   </script>
 </body>
 
